@@ -1,19 +1,22 @@
 import {test,expect} from '@playwright/test'
 
-test.describe('API TESTING AND MOCKING',()=>{
+test.describe.serial('API TESTING AND MOCKING',()=>{
     let productId:string
 
-    test.beforeAll(async({request})=>{
-         const response=await request.get('https://api.practicesoftwaretesting.com/products')
-           const body = await response.json()
-        //  const randomIndex = Math.floor(Math.random() * body.data.length)
-          productId= body.data || body
-    })
+    // test.beforeAll(async({request})=>{
+    //      const response=await request.get('https://api.practicesoftwaretesting.com/products')
+    //        const body = await response.json()
+    //     //  const randomIndex = Math.floor(Math.random() * body.data.length)
+    //       productId= body.data || body
+    // })
     test('TC010-GET all product',async({request})=>{
-        const response=await request.get('https://api.practicesoftwaretesting.com/products')
-         expect(response.status()).toBe(200)
-         const body = await response.json()
-        expect(body.data.length).toBeGreaterThan(0)
+       const response = await request.get('https://api.practicesoftwaretesting.com/products')
+        expect(response.status()).toBe(200)
+        const body = await response.json()
+        const products = body.data || body
+        expect(products.length).toBeGreaterThan(0)
+        // ✅ Save first product ID for next tests
+        productId = products[0].id
     })
     test('TC011-GET SINGLE PRODUCT',async({request})=>{
         const response = await request.get(`https://api.practicesoftwaretesting.com/products/${productId}`)
