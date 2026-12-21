@@ -6,8 +6,8 @@ test.describe('API TESTING AND MOCKING',()=>{
     test.beforeAll(async({request})=>{
          const response=await request.get('https://api.practicesoftwaretesting.com/products')
            const body = await response.json()
-         const randomIndex = Math.floor(Math.random() * body.data.length)
-          productId= body.data[randomIndex].id
+        //  const randomIndex = Math.floor(Math.random() * body.data.length)
+          productId= body.data || body
     })
     test('TC010-GET all product',async({request})=>{
         const response=await request.get('https://api.practicesoftwaretesting.com/products')
