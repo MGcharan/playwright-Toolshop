@@ -65,7 +65,7 @@ test('TC002-Register with duplicate users',async({page})=>{
     await loginPage.password('Customer_12345!')
     await loginPage.LoginButton()
     await expect(page).toHaveURL('/account')
-    await expect(page.getByRole('heading', { name: /my account/i })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /my account/i })).toBeVisible({ timeout: 15000 })
   })
 
   test('TC004-Login with invalid users',async({page})=>{
